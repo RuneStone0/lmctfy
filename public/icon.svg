@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LMCTFY">
+  <rect width="512" height="512" rx="112" fill="#17130f"/>
+  <path d="M112 132h288a32 32 0 0 1 32 32v160a32 32 0 0 1-32 32H232l-72 56v-56h-48a32 32 0 0 1-32-32V164a32 32 0 0 1 32-32z" fill="#fffdfa"/>
+  <rect x="140" y="182" width="14" height="92" rx="7" fill="#b04a26"/>
+  <rect x="176" y="182" width="180" height="16" rx="8" fill="#e3dbd1"/>
+  <rect x="176" y="220" width="140" height="16" rx="8" fill="#e3dbd1"/>
+  <rect x="176" y="258" width="92" height="16" rx="8" fill="#e3dbd1"/>
+</svg>

@@ -1,0 +1,28 @@
+# LMCTFY, Let me Claude that for you.
+
+> Your friend asked you a question they could have asked an AI. Send them a link that types it out for them instead.
+
+LMCTFY turns "you could have asked an AI that" into a link. You type the question, pick a model, and send the
+URL. The recipient watches the question get typed into a chat window, sees the answer arrive, and gets a button
+to ask the next one themselves.
+
+## Key facts
+
+- Link format: http://localhost:3941/t/v1.<provider>.<base64url question>[.<base64url signature>]
+- Static site. No API, no database, no accounts, no cookies, no tracking. The question lives inside the URL,
+  so a link never expires and needs nothing running behind it.
+- Providers: Claude, ChatGPT, Gemini, Grok, Perplexity, Copilot, Google.
+- Provider codes: claude c, chatgpt g, gemini m, grok x, perplexity p, copilot o, google G.
+- Build one by hand: pick a provider code, base64url the question, join with dots.
+- Share pages are `noindex`. Only the landing page is meant to be crawled.
+
+## Pages
+
+- [Home](http://localhost:3941/): the composer, plus what the recipient sees.
+- [Sample link](http://localhost:3941/demo): a canned example of the animation.
+- [llms-full.txt](http://localhost:3941/llms-full.txt): the long version of this file, including the link format in full.
+
+## Notes
+
+- The performance. Real typing animation, no model call, no cost.
+- Not affiliated with Anthropic, OpenAI, Google, xAI, Microsoft or Perplexity. Just deeply disappointed in all of us.

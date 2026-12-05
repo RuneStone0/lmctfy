@@ -1,0 +1,23 @@
+services:
+  lmctfy:
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
+    image: lmctfy:local
+    container_name: lmctfy
+    restart: unless-stopped
+    ports:
+      - "3941:3941"
+    environment:
+      LMCTFY_DB: /app/data/lmctfy.db
+      LMCTFY_ORIGIN: ${LMCTFY_ORIGIN:-http://192.168.1.66:3941}
+      LMCTFY_LIVE_DAILY_CAP: ${LMCTFY_LIVE_DAILY_CAP:-300}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+    volumes:
+      - lmctfy-data:/app/data
+
+volumes:
+  lmctfy-data:

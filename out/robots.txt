@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /t/
+Disallow: /api/
+Disallow: /health
+Disallow: /demo
+
+Host: https://lmctfy.com
+Sitemap: https://lmctfy.com/sitemap.xml

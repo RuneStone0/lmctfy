@@ -1,0 +1,15 @@
+.env*
+!.env.example
+node_modules
+.next
+data
+coverage
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+
+# crash dumps from flaky native binaries
+core.*
+*.core
+*.tgz

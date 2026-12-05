@@ -1,0 +1,16 @@
+[
+  { "id": "home", "kind": "text", "path": "/", "expect": ["Let me", "Their question, verbatim", "no server, no tracking"] },
+  { "id": "demo", "kind": "text", "path": "/demo", "expect": ["Let me Claude that for you.", "skip the theatre"] },
+  { "id": "play-shell", "kind": "text", "path": "/t/", "expect": ["someone sent you this"] },
+  { "id": "missing-page", "kind": "status", "path": "/nope", "status": 404 },
+  { "id": "llms", "kind": "text", "path": "/llms.txt", "expect": ["# LMCTFY", "/t/v1."] },
+  { "id": "llms-full", "kind": "text", "path": "/llms-full.txt", "expect": ["LMCTFY", "v1."] },
+  { "id": "robots", "kind": "text", "path": "/robots.txt", "expect": ["Sitemap:", "Disallow: /t/"] },
+  { "id": "manifest", "kind": "json", "path": "/manifest.webmanifest", "expectKeys": ["name", "icons", "start_url"] },
+  { "id": "sitemap", "kind": "text", "path": "/sitemap.xml", "expect": ["<urlset", "<lastmod>"] },
+  { "id": "core-loop", "kind": "spec" },
+  { "id": "answer-reveal", "kind": "spec" },
+  { "id": "bad-link", "kind": "spec" },
+  { "id": "mobile-layout", "kind": "spec" },
+  { "id": "provider-switch", "kind": "spec" }
+]
