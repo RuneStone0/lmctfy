@@ -12,3 +12,4 @@ next-env.d.ts
 # crash dumps from flaky native binaries
 /core.[0-9]*
 *.tgz
+out

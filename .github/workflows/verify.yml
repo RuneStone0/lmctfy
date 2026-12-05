@@ -1,5 +1,8 @@
-name: deploy
+name: verify
 
+# Deploys are handled by the Cloudflare Pages Git integration: every push to
+# main is built by Cloudflare from this repo. This workflow is the gate that
+# tells you whether that deploy deserves to exist.
 on:
   push:
     branches: [main]
@@ -7,13 +10,10 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: verify-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  # The site is static; this only feeds absolute URLs in sitemap.xml, llms.txt
-  # and the share-page meta tags. Change it the day a real domain points here.
-  LMCTFY_ORIGIN: https://lmctfy.pages.dev
   NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
@@ -56,25 +56,3 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
-
-  deploy:
-    needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-
-      - name: Publish out/ to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy out --project-name lmctfy --branch main
