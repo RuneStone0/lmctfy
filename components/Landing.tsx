@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Composer } from "./Composer";
+import { PreviewPlayer } from "./PreviewPlayer";
 import { DUMB_QUESTIONS, COPY } from "@/src/lib/copy";
 import { vibeFor, vibeStyle } from "@/src/lib/vibes";
 import { type Provider } from "@/src/lib/providers";
@@ -73,6 +74,19 @@ export function Landing({ providers }: Props) {
               <dd className="mt-0.5 font-mono text-[1.05rem] text-ink">$0.00</dd>
             </div>
           </dl>
+
+          <div className="mt-8">
+            <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
+              <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">
+                what they get, playing now
+              </span>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted">real animation</span>
+            </div>
+            <PreviewPlayer provider={provider} />
+            <p className="mt-2 px-1 text-[0.7rem] leading-relaxed text-muted">
+              Their question, typed into the model you picked, followed by the answer, followed by the point.
+            </p>
+          </div>
         </div>
 
         <div className="lg:sticky lg:top-6">

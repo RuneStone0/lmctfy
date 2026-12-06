@@ -29,6 +29,17 @@ const MODELS = [
   { name: "Grok", note: "for questions that deserve cheek" },
 ];
 
+const GENRE = [
+  "how do i exit vim",
+  "is a hot dog a sandwich",
+  "why is my code not working",
+  "what is a pdf",
+  "how do i screenshot on a mac",
+  "does my phone charge faster in airplane mode",
+  "can you send me the wifi password again",
+  "why did my email go to spam",
+];
+
 export default function HomePage() {
   const providers = providerList();
   const extras = providers.filter((p) => !MODELS.some((m) => m.name === p.label)).map((p) => p.label);
@@ -43,6 +54,9 @@ export default function HomePage() {
           </a>
           <a href="#what" className="link-underline hidden sm:inline">
             what it is
+          </a>
+          <a href="#genre" className="link-underline hidden sm:inline">
+            the genre
           </a>
           <a href="/llms.txt" className="link-underline hidden sm:inline">
             for agents
@@ -72,14 +86,31 @@ export default function HomePage() {
           <div>
             <h2 className="display text-[1.45rem] text-ink">What this actually is</h2>
             <p className="mt-2 max-w-[52ch] text-[0.9rem] leading-relaxed text-ink-soft">
-              A way to help a friend ask an AI their own question without becoming their AI. They know the model
-              exists. They know the box is right there. They asked you anyway, because asking a person is faster than
-              typing, and because someone else doing the looking is the oldest free service on earth.
+              A way to help someone without becoming their search engine. They know the model exists. They know the
+              box is right there. They asked you anyway, because asking a person is faster than typing, and because
+              someone else doing the looking is the oldest free service on earth.
             </p>
-            <p className="mt-3 max-w-[52ch] text-[0.9rem] leading-relaxed text-ink-soft">
-              This automates the favour. The link types their question into the model of your choice and shows them how
-              it is done. You did the helpful thing. They still had to reach the answer themselves. Everybody can live
-              with that.
+            <dl className="mt-4 space-y-3 border-l border-line pl-4">
+              <div>
+                <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">you paste</dt>
+                <dd className="text-[0.88rem] leading-relaxed text-ink">Their question, exactly as they typed it. The typos are the point.</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">they get</dt>
+                <dd className="text-[0.88rem] leading-relaxed text-ink">
+                  A link where their question is typed into the model you picked, answered, and then closed with a
+                  remark about the whole arrangement.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">nobody stores</dt>
+                <dd className="text-[0.88rem] leading-relaxed text-ink">
+                  The question lives in the URL. No account, no database, no record of how often this has happened.
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-4 max-w-[52ch] text-[0.9rem] leading-relaxed text-ink-soft">
+              You did the helpful thing. They still had to reach the answer themselves. Everybody can live with that.
             </p>
           </div>
 
@@ -102,6 +133,27 @@ export default function HomePage() {
               Also available: {extras.join(", ")}. The link records which model, so the preview always matches.
             </p>
           </div>
+        </section>
+
+        <section id="genre" className="mt-12 scroll-mt-8">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="display text-[1.45rem] text-ink">The genre</h2>
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">received, verbatim</span>
+          </div>
+          <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {GENRE.map((q) => (
+              <li key={q} className="flex items-baseline gap-3 border-b border-line pb-2">
+                <span className="font-mono text-[0.62rem] text-muted" aria-hidden>
+                  &gt;
+                </span>
+                <span className="text-[0.9rem] leading-relaxed text-ink-soft">&ldquo;{q}&rdquo;</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 max-w-[56ch] text-[0.85rem] leading-relaxed text-muted">
+            If two or more of those arrived on your phone this year, you are your group chat&rsquo;s search engine.
+            This is the polite way out: answer once, in public, permanently, with a link.
+          </p>
         </section>
 
         <section className="mt-12">

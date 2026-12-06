@@ -1,5 +1,5 @@
 [
-  { "id": "home", "kind": "text", "path": "/", "expect": ["Let me", "Their question, verbatim", "no server, no tracking"] },
+  { "id": "home", "kind": "text", "path": "/", "expect": ["Let me", "Their question, verbatim", "what they get, playing now", "no server, no tracking"] },
   { "id": "demo", "kind": "text", "path": "/demo", "expect": ["Let me Claude that for you.", "skip the theatre"] },
   { "id": "play-shell", "kind": "text", "path": "/t/", "expect": ["someone sent you this"] },
   { "id": "missing-page", "kind": "status", "path": "/nope", "status": 404 },

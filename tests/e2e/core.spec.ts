@@ -52,6 +52,7 @@ test("the model switch rewrites the whole page [provider-switch]", async ({ page
   await expect(page.getByTestId("hero-title")).toContainText("Let me Grok that for you");
   await expect(page.getByTestId("create")).toContainText("Make the Grok link");
   await expect(page.getByTestId("provider-quip")).toContainText("attitude");
+  await expect(page.getByTestId("preview")).toHaveAttribute("data-host", "grok.com");
 
   const accent = await page.evaluate(() => {
     const el = document.querySelector("[style*='--accent']") as HTMLElement;

@@ -59,11 +59,11 @@ export const DUMB_QUESTIONS = [
 export const COPY = {
   heroKicker: "for the friend who keeps asking you instead",
   heroSub:
-    "Your friend has a dumb question and has decided you are the search engine. Type it here, pick a model, send them a link. It types the question into the AI in front of them, so you can get back to your evening.",
+    "Someone you know has a question they could have asked an AI in four seconds. They asked you instead, because asking a person is faster than typing, and because you answer. Type their question, pick a model, send one link. It does the looking for them, in front of them, so you can get back to your evening.",
   heroFootnote: "No signup. No server. No record of your friend's question existing anywhere.",
   composeLabel: "Their question, verbatim",
   composePlaceholder: "how do I center a div",
-  demoNote: "The performance. Real typing animation, no model call, no cost.",
+  demoNote: "Nothing leaves this browser until you press the button.",
   liveNote: "The real thing. The answer is generated once, baked into the link, and free to view.",
   liveCost: "One model call per link. Viewers cost nothing.",
   create: "Create the link",
