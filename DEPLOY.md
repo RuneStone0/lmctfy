@@ -16,8 +16,8 @@ GitHub; the workflow is `verify` and it only gates quality.
    - Root directory: leave empty
 5. Environment variables (Production and Preview):
    - `NODE_VERSION` = `22`
-   - `LMCTFY_ORIGIN` = `https://lmctfy.pages.dev` (change when a real domain is attached)
-6. Save and deploy. Every later push to `main` redeploys automatically.
+   - `LMCTFY_ORIGIN` = `https://lmctfy-488.pages.dev` (change when a real domain is attached)
+6. Save and deploy. The project already exists (`lmctfy`, subdomain `lmctfy-488.pages.dev`), so this section is history, not a to-do. Every later push to `main` redeploys automatically.
 
 ## Why the `/t/*` rewrite matters
 

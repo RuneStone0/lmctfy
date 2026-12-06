@@ -1,1 +1,7 @@
-/t/*  /t.html  200
+# Cloudflare Pages rewrites. Every pretty path is spelled out because Pages
+# normalises .html destinations into 308s, which strips the payload from a share
+# link before the shell can read it. The last rule is the important one.
+/            /index.html  200
+/demo        /demo.html   200
+/t           /t.html      200
+/t/*         /t.html      200

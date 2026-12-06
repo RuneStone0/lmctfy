@@ -40,4 +40,4 @@ share link. Without it every link 404s, which is why the browser tests assert it
 ## Domain
 
 `lmctfy.com` is not owned by this project: it is parked at Afternic. Until it is bought, the site
-lives at `lmctfy.pages.dev`, and `LMCTFY_ORIGIN` in the workflow is set to match.
+lives at `lmctfy-488.pages.dev`, and `LMCTFY_ORIGIN` in the workflow is set to match.

@@ -6,7 +6,7 @@ export const SITE = {
   tagline: "Let me Claude that for you.",
   description:
     "Your friend asked you a question they could have asked an AI. Send them a link that types it out for them instead.",
-  origin: "https://lmctfy.com",
+  origin: "https://lmctfy-488.pages.dev",
   disclaimer:
     "Not affiliated with Anthropic, OpenAI, Google, xAI, Microsoft or Perplexity. Just deeply disappointed in all of us.",
 } as const;
