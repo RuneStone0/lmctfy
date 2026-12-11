@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -37,6 +37,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+
+      # A copy of the built site on a machine-managed branch, so the Umbrel
+      # mirror can pull exact bytes with no build step and no crawling.
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: site
+          force_orphan: true
+          commit_message: "site: ${{ github.sha }}"
 
   deploy:
     needs: build
