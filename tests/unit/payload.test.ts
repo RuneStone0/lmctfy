@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeSlug, encodeSlug, shareUrlFor } from "@/src/lib/payload";
+import { decodeSlug, encodeSlug, shareUrlFor, slugFromLocation } from "@/src/lib/payload";
 import { PROVIDER_IDS } from "@/src/lib/schemas";
 
 describe("encodeSlug / decodeSlug", () => {
@@ -72,6 +72,26 @@ describe("encodeSlug / decodeSlug", () => {
 describe("shareUrlFor", () => {
   it("builds an absolute link and trims the origin", () => {
     const url = shareUrlFor("https://lmctfy.com/", { question: "abc", provider: "claude", signature: null });
-    expect(url.startsWith("https://lmctfy.com/t/v1.c.")).toBe(true);
+    expect(url.startsWith("https://lmctfy.com/t/?d=v1.c.")).toBe(true);
+  });
+});
+
+describe("slugFromLocation", () => {
+  const slug = "v1.g.aGVsbG8";
+
+  it("prefers the query string, which is what new links use", () => {
+    expect(slugFromLocation({ pathname: "/t/", search: `?d=${slug}` })).toBe(slug);
+  });
+
+  it("reads a hash if a link lost its query", () => {
+    expect(slugFromLocation({ pathname: "/t/", search: "", hash: `#${slug}` })).toBe(slug);
+  });
+
+  it("still reads path links made before the format change", () => {
+    expect(slugFromLocation({ pathname: `/t/${slug}`, search: "" })).toBe(slug);
+  });
+
+  it("returns empty on the bare shell", () => {
+    expect(slugFromLocation({ pathname: "/t/", search: "" })).toBe("");
   });
 });

@@ -23,7 +23,7 @@ to ask the next one themselves.
 
 ## Key facts
 
-- Link format: ${origin}/t/v1.<provider>.<base64url question>[.<base64url signature>]
+- Link format: ${origin}/t/?d=v1.<provider>.<base64url question>[.<base64url signature>]
 - Static site. No API, no database, no accounts, no cookies, no tracking. The question lives inside the URL,
   so a link never expires and needs nothing running behind it.
 - Providers: ${providers.map((p) => p.label).join(", ")}.
@@ -62,7 +62,7 @@ not have to explain a search box, and the person receiving it gets the answer pl
 ## Link format
 
 \`\`\`
-${origin}/t/v1.<provider>.<base64url(question)>[.<base64url(signature)>]
+${origin}/t/?d=v1.<provider>.<base64url(question)>[.<base64url(signature)>]
 \`\`\`
 
 - \`v1\` is the format version. A future version gets its own prefix rather than breaking old links.
@@ -77,7 +77,7 @@ Anything that can do base64url can make one:
 
 \`\`\`bash
 Q=$(printf '%s' "how do I center a div" | base64 -w0 | tr '+/' '-_' | tr -d '=')
-echo "${origin}/t/v1.c.$Q"
+echo "${origin}/t/?d=v1.c.$Q"
 \`\`\`
 
 A malformed or truncated link renders a dead-end page that offers the composer, rather than an error.

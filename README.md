@@ -1,15 +1,18 @@
 # LMCTFY
 
-**Class: public.** Static site, no server, no data store. Deployed to Cloudflare Pages by
-`.github/workflows/deploy.yml` on every push to `main`, gated on lint, types, unit tests and
-Playwright.
+**Class: public.** Static site, no server, no data store. Live at
+[runestone0.github.io/lmctfy](https://runestone0.github.io/lmctfy), published by
+`.github/workflows/pages.yml` on every push to `main`.
 
 A link that asks your friend's question for them: the question is base64url-encoded into the URL,
 so there is no database, no API and nothing to expire.
 
 ```
-/t/v1.<provider code>.<base64url question>[.<base64url signature>]
+/t/?d=v1.<provider code>.<base64url question>[.<base64url signature>]
 ```
+
+Older `/t/v1.<code>.<question>` links still play, resolved from the path. `src/lib/payload.ts`
+reads the query string first, then the hash, then the path.
 
 ## Stack note
 
@@ -27,17 +30,17 @@ npm run build      # emits out/
 npm start          # serves out/ on :4173 with the same /t/* rewrite Pages uses
 ```
 
-## Deploy
+## Hosting
 
-Push to `main`. The workflow needs two repository secrets:
+Live at [runestone0.github.io/lmctfy](https://runestone0.github.io/lmctfy), built and published by
+`.github/workflows/pages.yml` on every push to `main`. The quality gate is `.github/workflows/verify.yml`.
 
-- `CLOUDFLARE_API_TOKEN`: a token with **Cloudflare Pages: Edit** for the account
-- `CLOUDFLARE_ACCOUNT_ID`: found on the dashboard overview right column
+The app is mounted under `/lmctfy`, so absolute paths come from `src/lib/site.ts`, never from literals.
+Set `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_ORIGIN` at build time when that mount point changes.
 
-The `/t/*` rewrite lives in `public/_redirects` and is what makes one static shell answer every
-share link. Without it every link 404s, which is why the browser tests assert it.
+GitHub Pages cannot rewrite URLs. The share shell is therefore shipped three times, all identical bytes:
+`t.html`, `t/index.html` (so `/t/` and `/t/?d=...` return 200) and `404.html` (so older `/t/<payload>`
+links still boot). `scripts/postbuild-static.mjs` makes those copies after every build.
 
-## Domain
-
-`lmctfy.com` is not owned by this project: it is parked at Afternic. Until it is bought, the site
-lives at `lmctfy-488.pages.dev`, and `LMCTFY_ORIGIN` in the workflow is set to match.
+Cloudflare Pages still builds the same repo at `lmctfy-488.pages.dev` with no base path, which is a
+useful second copy while the GitHub Pages URL settles.

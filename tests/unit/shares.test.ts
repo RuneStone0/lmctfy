@@ -94,7 +94,7 @@ describe("live budget", () => {
 
 describe("publicUrl", () => {
   it("joins without a double slash and tolerates a trailing slash", () => {
-    expect(publicUrl("https://lmctfy.com", "abc2345")).toBe("https://lmctfy.com/t/abc2345");
-    expect(publicUrl("https://lmctfy.com/", "abc2345")).toBe("https://lmctfy.com/t/abc2345");
+    expect(publicUrl("https://lmctfy.com", "abc2345")).toBe("https://lmctfy.com/t/?d=abc2345");
+    expect(publicUrl("https://lmctfy.com/", "abc2345")).toBe("https://lmctfy.com/t/?d=abc2345");
   });
 });

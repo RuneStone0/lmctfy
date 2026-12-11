@@ -12,7 +12,7 @@ test("create a link from the composer and open it [core-loop]", async ({ page })
 
   await expect(page.getByTestId("share-result")).toBeVisible();
   const url = await page.getByTestId("share-url").inputValue();
-  expect(url).toMatch(/\/t\/v1\.c\.[A-Za-z0-9._-]+$/);
+  expect(url).toMatch(/\/t\/\?d=v1\.c\.[A-Za-z0-9._-]+$/);
 
   // The question travels inside the link, so opening it needs no server state.
   await page.goto(url);
@@ -63,7 +63,7 @@ test("the model switch rewrites the whole page [provider-switch]", async ({ page
   await page.getByTestId("question-input").fill("should i buy bitcoin");
   await page.getByTestId("create").click();
   const url = await page.getByTestId("share-url").inputValue();
-  expect(url).toContain("/t/v1.x.");
+  expect(url).toContain("/t/?d=v1.x.");
 
   await page.goto(url);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Let me Grok that for you");

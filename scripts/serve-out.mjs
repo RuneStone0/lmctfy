@@ -1,5 +1,6 @@
-// Local stand-in for Cloudflare Pages: serves out/ and applies the same
-// /t/* -> /t/ rewrite that public/_redirects declares.
+// Local stand-in for the static hosts: serves out/ the way GitHub Pages does,
+// including /t/ and any /t/<payload> booting the single share shell, and a 404
+// page that is that same shell.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";

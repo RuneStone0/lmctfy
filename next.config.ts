@@ -12,7 +12,12 @@ function gitSha(): string {
   }
 }
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  // GitHub Pages serves a project site under /<repo>; Cloudflare serves the root.
+  basePath: basePath || undefined,
+  assetPrefix: basePath || undefined,
   // Fully static: the share payload lives in the URL, so there is nothing to
   // render per request. `out/` is the deployable artifact.
   output: "export",

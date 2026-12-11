@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { TypingStage } from "./TypingStage";
 import { Wordmark } from "./Wordmark";
-import { decodeSlug, type Payload } from "@/src/lib/payload";
+import { decodeSlug, slugFromLocation, type Payload } from "@/src/lib/payload";
+import { withoutBase } from "@/src/lib/site";
 import { providerUrl } from "@/src/lib/providers";
 import { SITE, closerFor } from "@/src/lib/copy";
 import { vibeFor, vibeStyle } from "@/src/lib/vibes";
@@ -21,7 +22,7 @@ export function Player() {
   const [href, setHref] = useState("");
 
   useEffect(() => {
-    const slug = window.location.pathname.replace(/^\/t\/?/, "").replace(/\/+$/, "");
+    const slug = slugFromLocation({ ...window.location, pathname: withoutBase(window.location.pathname) });
     const payload = slug ? decodeSlug(slug) : null;
     if (payload) setResolved({ slug, payload });
     setHref(window.location.href);

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Landing } from "@/components/Landing";
 import { Wordmark } from "@/components/Wordmark";
 import { providerList } from "@/src/lib/providers";
+import { withBase } from "@/src/lib/site";
 import { SITE } from "@/src/lib/copy";
 
 const STEPS = [
@@ -58,7 +59,7 @@ export default function HomePage() {
           <a href="#genre" className="link-underline hidden sm:inline">
             the genre
           </a>
-          <a href="/llms.txt" className="link-underline hidden sm:inline">
+          <a href={withBase("/llms.txt")} className="link-underline hidden sm:inline">
             for agents
           </a>
           <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">no server, no tracking</span>
@@ -166,10 +167,10 @@ export default function HomePage() {
                 years from now and the animation still works, as long as browsers still run JavaScript.
               </p>
               <div className="mt-3 flex flex-wrap gap-3 font-mono text-[0.7rem] text-muted">
-                <a className="link-underline" href="/llms.txt">
+                <a className="link-underline" href={withBase("/llms.txt")}>
                   /llms.txt
                 </a>
-                <a className="link-underline" href="/llms-full.txt">
+                <a className="link-underline" href={withBase("/llms-full.txt")}>
                   /llms-full.txt
                 </a>
                 <Link className="link-underline" href="/demo">
@@ -182,7 +183,7 @@ export default function HomePage() {
               <p className="mt-1.5 max-w-[52ch] text-[0.85rem] leading-relaxed text-muted">
                 Any agent can build a working link with no API key, no signup and no server to call, because it is
                 arithmetic on the question. The format is documented at{" "}
-                <a className="link-underline" href="/llms.txt">
+                <a className="link-underline" href={withBase("/llms.txt")}>
                   /llms.txt
                 </a>
                 , which is also the joke.

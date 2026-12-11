@@ -111,7 +111,7 @@ export function countLiveSince(db: DatabaseSync, sinceIso: string): number {
 }
 
 export function publicUrl(origin: string, slug: string): string {
-  return `${origin.replace(/\/+$/, "")}/t/${slug}`;
+  return `${origin.replace(/\/+$/, "")}/t/?d=${slug}`;
 }
 
 export function startOfUtcDay(now: Date): string {

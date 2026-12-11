@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, withBase } from "@/src/lib/site";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE } from "@/src/lib/copy";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${SITE_ORIGIN}/` },
   openGraph: {
     type: "website",
     url: SITE.origin,
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg" }],
+    icon: [{ url: withBase("/icon.svg"), type: "image/svg+xml" }],
+    apple: [{ url: withBase("/icon.svg") }],
   },
   robots: { index: true, follow: true },
 };

@@ -23,7 +23,7 @@ describe("llms.txt", () => {
   it("states the link format and the providers", () => {
     const txt = llmsTxt();
     expect(txt.startsWith("# LMCTFY")).toBe(true);
-    expect(txt).toContain("/t/v1.<provider>.<base64url question>");
+    expect(txt).toContain("/t/?d=v1.<provider>.<base64url question>");
     expect(txt).toContain("Claude");
     expect(txt).toContain("Static site");
     expect(txt).toContain("noindex");

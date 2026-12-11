@@ -8,6 +8,7 @@ import { vibeFor } from "@/src/lib/vibes";
 import type { ProviderId } from "@/src/lib/schemas";
 import { COPY } from "@/src/lib/copy";
 import { shareUrlFor } from "@/src/lib/payload";
+import { shareOrigin } from "@/src/lib/site";
 import { CopyButton } from "./CopyButton";
 
 const SUGGESTIONS = [
@@ -60,7 +61,7 @@ export function Composer({ providers, provider, onProviderChange, seed }: Props)
     if (!canSubmit) return;
 
     const signed = signatureOn && signature.trim() ? signature.trim() : null;
-    const origin = typeof window === "undefined" ? "" : window.location.origin;
+    const origin = typeof window === "undefined" ? "" : shareOrigin(window.location.origin);
     const url = shareUrlFor(origin, { question: trimmed, provider, signature: signed });
 
     setResult({ url, question: trimmed, provider, providerUrl: providerUrl(provider, trimmed) });

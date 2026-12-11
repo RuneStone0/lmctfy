@@ -87,6 +87,26 @@ export function decodeSlug(slug: string): Payload | null {
   return { question, provider, signature };
 }
 
+/**
+ * The link you send. The payload rides in a query string on a real page rather
+ * than in the path, because that makes the link work on any static host: GitHub
+ * Pages cannot rewrite /t/<payload> to a single shell, but it can serve /t/.
+ */
 export function shareUrlFor(origin: string, payload: Payload): string {
-  return `${origin.replace(/\/+$/, "")}/t/${encodeSlug(payload)}`;
+  return `${origin.replace(/\/+$/, "")}/t/?d=${encodeSlug(payload)}`;
+}
+
+/**
+ * Reads a payload slug from wherever it landed: the query string (current),
+ * a hash (a link that got truncated at the path), or the path itself, which is
+ * how every link made before this format change was written.
+ */
+export function slugFromLocation(loc: { pathname: string; search?: string; hash?: string }): string {
+  const fromHash = (loc.hash || "").replace(/^#/, "").trim();
+  if (fromHash.startsWith("v1.")) return fromHash;
+
+  const fromQuery = new URLSearchParams(loc.search || "").get("d");
+  if (fromQuery) return fromQuery.trim();
+
+  return loc.pathname.replace(/^\/t\/?/, "").replace(/\/+$/, "");
 }
