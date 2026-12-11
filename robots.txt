@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /lmctfy/
+Disallow: /lmctfy/t/
+Disallow: /lmctfy/api/
+Disallow: /lmctfy/health
+Disallow: /lmctfy/demo
+
+Host: https://runestone0.github.io/lmctfy
+Sitemap: https://runestone0.github.io/lmctfy/sitemap.xml
