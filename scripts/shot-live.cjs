@@ -1,7 +1,7 @@
 const { chromium } = require("@playwright/test");
 
 (async () => {
-  const base = process.argv[2] || "http://192.168.1.66:3941";
+  const base = process.argv[2] || "http://localhost:3941";
   const slug = process.argv[3] || "fbzw2cs";
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: "light" });

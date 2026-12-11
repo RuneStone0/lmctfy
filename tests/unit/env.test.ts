@@ -10,8 +10,8 @@ afterEach(() => {
 
 describe("publicOrigin", () => {
   it("uses the configured origin and trims trailing slashes", () => {
-    process.env.LMCTFY_ORIGIN = "http://192.168.1.66:3941/";
-    expect(publicOrigin("http://fallback")).toBe("http://192.168.1.66:3941");
+    process.env.LMCTFY_ORIGIN = "http://127.0.0.1:3941/";
+    expect(publicOrigin("http://fallback")).toBe("http://127.0.0.1:3941");
   });
 
   it("falls back when nothing is configured", () => {

@@ -11,7 +11,7 @@ services:
       - "3941:3941"
     environment:
       LMCTFY_DB: /app/data/lmctfy.db
-      LMCTFY_ORIGIN: ${LMCTFY_ORIGIN:-http://192.168.1.66:3941}
+      LMCTFY_ORIGIN: ${LMCTFY_ORIGIN:-http://localhost:3941}
       LMCTFY_LIVE_DAILY_CAP: ${LMCTFY_LIVE_DAILY_CAP:-300}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
